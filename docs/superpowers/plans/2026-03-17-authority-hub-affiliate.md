@@ -198,7 +198,7 @@ Input the chosen sub-niches. The skill identifies:
 
 - [ ] **Step 3: Validate**
 
-- Competitors should be real websites/blogs (verifiable)
+- Competitors should be real websites/blogs -- verify at least 3 competitor URLs resolve and return relevant content
 - Content gaps should be specific and actionable
 - Keyword suggestions should be realistic for a new site
 
@@ -268,6 +268,8 @@ Run `skill-finder` to confirm Layer 2 skill selection is correct before proceedi
 
 ## Layer 2: Content Engine (Week 3-6)
 
+> **Gate:** Before starting Layer 2, run `skill-finder` (read `skills/meta/skill-finder/SKILL.md`) to confirm the 8 content skills are the right ones for the chosen niche and programs. Adjust if needed.
+
 ### Task 6: Blog post #1 -- Deep review of top program
 
 **Files:**
@@ -316,9 +318,13 @@ Same workflow as Task 6 but for program #2.
 
 **Files:**
 - Read: `skills/blog/affiliate-blog-builder/SKILL.md`
+- Input: Program #2 from `output/research/top-programs.md`
 - Create: `output/blog/review-program-2.md`
 
 - [ ] **Step 1: Execute affiliate-blog-builder for program #2**
+
+Target keyword: "is [program-2-name] worth it"
+
 - [ ] **Step 2: Validate (same criteria as Task 6)**
 - [ ] **Step 3: Run compliance-checker**
 - [ ] **Step 4: Save to `output/blog/review-program-2.md`**
@@ -368,6 +374,7 @@ git commit -m "blog: comparison [program-1] vs [program-2]"
 
 **Files:**
 - Read: `skills/blog/comparison-post-writer/SKILL.md`
+- Input: `output/research/top-programs.md` + `output/research/niche-analysis.md`
 - Create: `output/blog/comparison-top-3.md`
 
 - [ ] **Step 1: Execute comparison-post-writer for top 3 programs in chosen sub-niche**
@@ -456,13 +463,22 @@ git commit -m "blog: how-to tutorial for [program-1-name]"
 - Read: `skills/blog/affiliate-blog-builder/SKILL.md` + `skills/blog/how-to-tutorial-writer/SKILL.md`
 - Create: `output/blog/review-program-3-4.md` + `output/blog/tutorial-advanced.md`
 
-- [ ] **Step 1: Execute affiliate-blog-builder for combined review of programs #3 and #4**
-- [ ] **Step 2: Validate and run compliance-checker**
-- [ ] **Step 3: Save to `output/blog/review-program-3-4.md`**
-- [ ] **Step 4: Execute how-to-tutorial-writer for advanced tutorial combining 2 tools**
-- [ ] **Step 5: Validate and run compliance-checker**
-- [ ] **Step 6: Save to `output/blog/tutorial-advanced.md`**
-- [ ] **Step 7: Commit both**
+- [ ] **Step 1: Execute affiliate-blog-builder for combined review of programs #3 and #4** (~15 min)
+- [ ] **Step 2: Validate output (FTC, SEO, structure)**
+- [ ] **Step 3: Run compliance-checker**
+- [ ] **Step 4: Save to `output/blog/review-program-3-4.md`**
+- [ ] **Step 5: Commit review**
+
+```bash
+git add output/blog/review-program-3-4.md
+git commit -m "blog: combined review programs 3-4"
+```
+
+- [ ] **Step 6: Execute how-to-tutorial-writer for advanced tutorial combining 2 tools** (~15 min)
+- [ ] **Step 7: Validate output (step-by-step, FTC, CTA)**
+- [ ] **Step 8: Run compliance-checker**
+- [ ] **Step 9: Save to `output/blog/tutorial-advanced.md`**
+- [ ] **Step 10: Commit tutorial**
 
 ```bash
 git add output/blog/review-program-3-4.md output/blog/tutorial-advanced.md
@@ -483,11 +499,10 @@ Read `skills/content/viral-post-writer/SKILL.md`.
 
 - [ ] **Step 2: Execute skill 10 times with different angles**
 
-Generate 10 LinkedIn posts using different viral frameworks:
-- 3x "I tried X for 30 days" stories
-- 3x tips/value posts
-- 2x case study / results posts
-- 2x hot take / opinion posts
+Generate LinkedIn posts in 2 batches (~10 min each):
+
+**Batch A (posts 1-5):** 2x "I tried X for 30 days" stories + 2x tips/value posts + 1x case study
+**Batch B (posts 6-10):** 1x "I tried X" story + 1x tips post + 1x case study + 2x hot take/opinion
 
 Each must include the program naturally + FTC disclosure (short format for social).
 
@@ -571,6 +586,8 @@ Review all content in `output/blog/` and `output/social/`. Run `seo-audit` on al
 
 ## Layer 3: Deployment (Week 7-8)
 
+> **Gate:** Before starting Layer 3, run `skill-finder` to confirm the 7 deployment skills match the content and programs produced in Layer 2. Adjust if needed.
+
 ### Task 17: Create landing pages for top 3 programs
 
 **Files:**
@@ -653,7 +670,7 @@ Read `skills/distribution/bio-link-deployer/SKILL.md`.
 
 - [ ] **Step 2: Execute skill**
 
-Collect all links: 8 blog posts, 5 landing pages, social profiles, top affiliate links. Generate Linktree-alternative page.
+Collect all links: 8 blog posts, 6 landing pages (3 AIDA + 2 showcase + 1 squeeze), social profiles, top affiliate links. Generate Linktree-alternative page.
 
 - [ ] **Step 3: Validate**
 
@@ -738,6 +755,8 @@ Verify all deployed assets:
 
 ## Layer 4: Optimize & Scale (Week 9-12)
 
+> **Gate:** Before starting Layer 4, run `skill-finder` to confirm the 11 optimization skills are appropriate given Layer 3 results. Adjust if needed.
+
 ### Task 24: Set up conversion tracking
 
 **Files:**
@@ -769,7 +788,7 @@ git commit -m "analytics: UTM tracking map for all affiliate links"
 
 - [ ] **Step 1: Read the skill file**
 - [ ] **Step 2: Execute -- audit all 8 blogs across 10 dimensions**
-- [ ] **Step 3: Fix any blog posts scoring < 70/100**
+- [ ] **Step 3: Fix any blog posts scoring < 60/100** (threshold per spec error handling)
 - [ ] **Step 4: Save report to `output/analytics/seo-audit-report.md`**
 - [ ] **Step 5: Commit**
 

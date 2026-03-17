@@ -129,8 +129,7 @@ Produce 8 SEO blog posts, 30+ social posts, and 8 video scripts targeting the pr
 
 ### Deliverables
 - `output/blog/` -- 8 blog posts in markdown
-- `output/social/` -- 30+ social posts organized by platform
-- `output/scripts/` -- 8 video scripts
+- `output/social/` -- 30+ social posts organized by platform (includes TikTok scripts in `output/social/tiktok/`)
 
 ### Test Method
 - SEO score per blog post
