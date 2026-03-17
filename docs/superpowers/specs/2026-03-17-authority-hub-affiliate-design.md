@@ -157,7 +157,7 @@ Deploy all content to live infrastructure: website, landing pages, bio link hub,
 | `social-media-scheduler` | 4-week (30-day) content calendar | Day, time, platform, post mapped out. Optimized for US timezone peak hours. |
 
 ### Deliverables
-- `output/landing/` -- 6 HTML files (3 AIDA + 2 showcase + 1 squeeze page)
+- `output/landing/` -- 7 HTML files (3 AIDA + 2 showcase + 1 squeeze page + 1 webinar registration)
 - `output/hub/` -- bio link page HTML
 - `output/email/` -- 7 email templates
 - `output/calendar/` -- posting schedule CSV/markdown
@@ -280,7 +280,9 @@ output/
 │   ├── program-2.html
 │   ├── program-3.html
 │   ├── showcase-1.html
-│   └── showcase-2.html
+│   ├── showcase-2.html
+│   ├── squeeze-lead-capture.html
+│   └── webinar-registration.html
 ├── hub/
 │   └── bio-link.html
 ├── email/
