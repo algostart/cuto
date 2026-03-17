@@ -1,0 +1,271 @@
+---
+description: "AI Affiliate Hub - 5-Pipeline Orchestration (agents + skills)"
+globs: "**/*"
+alwaysApply: true
+---
+
+# AI Affiliate Hub — Pipeline Orchestration Guide
+
+## Project Context
+- Static affiliate marketing site for AI tools (Vidnoz, Copy.ai, Framer, etc.)
+- Deployed on Vercel (ai-affiliate-hub.vercel.app) + GitHub Pages
+- 32 Affitor affiliate skills in `skills/` directory
+- 20 Agency agents installed as `.cursor/rules/` MDC files
+- Revenue target: $2000+/month by month 4
+- Build: `python build.py` (auto-discovers blogs + landing pages)
+- Handoffs: `python scripts/pipeline.py <command>`
+
+---
+
+## Architecture: 5 Pipelines
+
+```
+  P1 Content ──> P2 Distribution ──> P3 Conversion
+       ▲               │                    │
+       └─── P4 Analytics ◄──────────────────┘
+                │
+                ▼
+          P5 Growth (monthly)
+```
+
+---
+
+## P1 — Content Pipeline (2x/week)
+
+Goal: Research → Write → SEO → Build → Publish
+
+### Step 1: Research
+```
+@trend-researcher What AI tools are trending? Any new affiliate opportunities?
+skill: niche-opportunity-finder
+skill: affiliate-program-search
+skill: competitor-spy
+```
+
+### Step 2: Write
+```
+@content-creator Write a 2000-word [review|comparison|how-to|listicle] about [TOPIC]
+skill: affiliate-blog-builder       → review posts
+skill: comparison-post-writer       → X vs Y articles
+skill: how-to-tutorial-writer       → step-by-step tutorials
+skill: listicle-generator           → top-N round-ups
+```
+
+### Step 3: SEO Optimize
+```
+@seo-specialist Optimize the post for "[TARGET_KEYWORD]"
+skill: seo-blog-optimizer
+```
+
+### Step 4: Build Site
+```
+Save markdown to output/blog/[slug].md (with frontmatter: title, slug, format, meta description)
+python build.py
+```
+
+### Step 5: Create Landing Page
+```
+@frontend-developer Build landing page for [PROGRAM]
+@ui-designer Review the design
+skill: landing-page-creator
+skill: webinar-registration-page    → if webinar funnel
+```
+
+### Step 6: Publish & Handoff
+```
+git add site/ && git commit -m "New: [slug]" && git push
+python scripts/pipeline.py create-p1 <slug> "<title>" "<keyword>" <programs> site/blog/<slug>/index.html
+```
+
+---
+
+## P2 — Distribution Pipeline (daily, 5 posts)
+
+Goal: Take P1 content → repurpose → schedule across platforms
+
+### Check Pending Content
+```
+python scripts/pipeline.py pending p1
+```
+
+### Platform Posts (1 LinkedIn + 1 Twitter + 1 Reddit + 1 TikTok + 1 rotating)
+
+**LinkedIn:**
+```
+@linkedin-content-creator Create a story-format LinkedIn post from output/blog/[slug].md
+skill: viral-post-writer --platform linkedin
+```
+
+**Twitter:**
+```
+@twitter-engager Write a 5-tweet thread from the blog post, include affiliate link with UTM
+skill: viral-post-writer --platform twitter
+```
+
+**Reddit:**
+```
+@reddit-community-builder Draft a value-first post for r/[subreddit] (no hard-selling)
+skill: viral-post-writer --platform reddit
+```
+
+**TikTok:**
+```
+@tiktok-strategist Script a 30s TikTok for the review
+skill: tiktok-script-writer
+```
+
+**Rotating (Email / Quora / Pinterest):**
+```
+@content-creator Repurpose the blog into email newsletter format
+skill: email-drip-sequence
+skill: email-automation-builder
+```
+
+### Record Distribution
+```
+python scripts/pipeline.py create-p2 <slug> linkedin 1 utm-[slug]-li "2026-03-18"
+python scripts/pipeline.py create-p2 <slug> twitter 5 utm-[slug]-tw "2026-03-18"
+python scripts/pipeline.py create-p2 <slug> reddit 1 utm-[slug]-rd "2026-03-18"
+python scripts/pipeline.py create-p2 <slug> tiktok 1 utm-[slug]-tk "2026-03-18"
+```
+
+---
+
+## P3 — Conversion Pipeline (weekly)
+
+Goal: Optimize funnels, landing pages, and email sequences for higher affiliate clicks
+
+### Step 1: Funnel Audit
+```
+@growth-hacker Analyze funnel: blog → landing page → affiliate click. Where are the leaks?
+skill: conversion-tracker
+```
+
+### Step 2: Landing Page Optimization
+```
+@ui-designer Improve above-the-fold design on landing/[slug]/
+@frontend-developer Implement the design changes
+skill: landing-page-creator  → A/B variant
+```
+
+### Step 3: A/B Testing
+```
+@experiment-tracker Design A/B test for [headline | CTA | layout]
+```
+
+### Step 4: Email Optimization
+```
+@content-creator Optimize email subject lines for higher open rates
+skill: email-drip-sequence  → test new sequences
+```
+
+### Step 5: Compliance Check
+```
+@legal-compliance-checker Audit all pages for FTC disclosure
+skill: compliance-checker
+```
+
+---
+
+## P4 — Analytics Pipeline (weekly on Mondays)
+
+Goal: Measure everything → surface insights → create action items for other pipelines
+
+### Step 1: Collect Data
+```
+@analytics-reporter Generate weekly KPI report from output/analytics/
+skill: conversion-tracker
+skill: commission-calculator
+```
+
+### Step 2: Performance Analysis
+```
+@performance-benchmarker Run Core Web Vitals on site/
+@seo-specialist Check keyword rankings and organic traffic trends
+skill: link-tracker
+```
+
+### Step 3: Create Action Items
+```
+python scripts/pipeline.py pending p2
+@analytics-reporter Which posts drove the most affiliate clicks?
+```
+
+### Step 4: Route Actions
+```
+python scripts/pipeline.py create-p4 optimize-cta "vidnoz-review" "CTR below 2%" high P3
+python scripts/pipeline.py create-p4 new-content "ai-image-tools" "trending keyword" medium P1
+python scripts/pipeline.py create-p4 scale-budget "facebook-ads" "ROAS > 3x" low P5
+```
+
+---
+
+## P5 — Growth Pipeline (monthly)
+
+Goal: Discover new programs, plan experiments, build brand authority
+
+### Step 1: Market Intelligence
+```
+@trend-researcher Scan for new AI tool launches with affiliate programs
+skill: niche-opportunity-finder
+skill: affiliate-program-search
+@trend-researcher commission-calculator analysis on current programs
+```
+
+### Step 2: Brand Building
+```
+@brand-guardian Audit brand consistency across all content
+@ai-citation-strategist Optimize top 3 posts for AI search citation
+skill: webinar-registration-page  → monthly webinar
+```
+
+### Step 3: Paid Experiments
+```
+@ad-creative-strategist Write 3 ad variants for top-performing content
+@growth-hacker Design a paid traffic experiment ($50 budget test)
+@experiment-tracker Track the experiment results
+```
+
+### Step 4: Orchestration
+```
+@agents-orchestrator Coordinate quarterly planning across all pipelines
+@code-reviewer Audit codebase quality
+```
+
+---
+
+## Quick Reference: All 32 Skills
+
+| Category | Skills |
+|----------|--------|
+| Research | `affiliate-program-search`, `niche-opportunity-finder`, `competitor-spy`, `commission-calculator` |
+| Content | `affiliate-blog-builder`, `comparison-post-writer`, `how-to-tutorial-writer`, `listicle-generator` |
+| Blog SEO | `seo-blog-optimizer`, `link-tracker`, `seo-content-audit`, `keyword-gap-finder` |
+| Landing | `landing-page-creator`, `webinar-registration-page`, `bio-link-builder`, `squeeze-page-builder` |
+| Distribution | `viral-post-writer`, `tiktok-script-writer`, `email-drip-sequence`, `email-automation-builder` |
+| Analytics | `conversion-tracker`, `ab-test-analyzer`, `revenue-dashboard`, `click-attribution` |
+| Automation | `auto-publisher`, `social-scheduler`, `email-campaign-runner`, `compliance-checker` |
+| Meta | `github-pages-deployer`, `vercel-deployer`, `skill-chain-runner`, `workflow-optimizer` |
+
+## Quick Reference: All 20 Agents
+
+| Tier | Agents |
+|------|--------|
+| T1 Core | `@seo-specialist`, `@content-creator`, `@growth-hacker`, `@frontend-developer`, `@analytics-reporter` |
+| T2 Social | `@linkedin-content-creator`, `@twitter-engager`, `@tiktok-strategist`, `@reddit-community-builder`, `@social-media-strategist` |
+| T3 Optimize | `@ad-creative-strategist`, `@ui-designer`, `@performance-benchmarker`, `@code-reviewer`, `@experiment-tracker` |
+| T4 Strategy | `@brand-guardian`, `@legal-compliance-checker`, `@ai-citation-strategist`, `@trend-researcher`, `@agents-orchestrator` |
+
+---
+
+## Build & Deploy Commands
+
+```bash
+python build.py                                    # rebuild site
+python scripts/pipeline.py list                    # all handoffs
+python scripts/pipeline.py pending p1              # content ready for distribution
+python scripts/pipeline.py pending p2              # posts ready for analytics
+python scripts/pipeline.py pending p4              # actions from analytics
+python scripts/pipeline.py complete <filename>     # mark handoff done
+git add site/ && git commit -m "Update" && git push
+```
