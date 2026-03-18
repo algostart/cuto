@@ -1,9 +1,11 @@
 """Build static site from output/ markdown and HTML files into site/ directory.
-Auto-discovers blog posts and landing pages — no hardcoded slugs."""
+Auto-discovers blog posts and landing pages — no hardcoded slugs.
+Optionally injects GA4 + outbound click tracking into all HTML pages."""
 
 import re
 import shutil
 import markdown
+import os
 from datetime import date
 from pathlib import Path
 
@@ -22,6 +24,60 @@ LANDING_NAME_MAP = {
     "showcase-1": "vidnoz-showcase", "showcase-2": "copyai-showcase",
     "squeeze-lead-capture": "lead-capture",
 }
+
+def read_dotenv(path: Path) -> dict:
+    env = {}
+    if not path.exists():
+        return env
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        k, v = line.split("=", 1)
+        env[k.strip()] = v.strip()
+    return env
+
+
+def ga4_snippet(measurement_id: str) -> str:
+    mid = (measurement_id or "").strip()
+    if not mid:
+        return ""
+    # gtag.js loader + config
+    return f"""
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id={mid}"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){{dataLayer.push(arguments);}}
+    gtag('js', new Date());
+    gtag('config', '{mid}');
+  </script>""".rstrip()
+
+
+def inject_into_head(html: str, injection: str) -> str:
+    if not injection:
+        return html
+    if "googletagmanager.com/gtag/js" in html:
+        return html
+    idx = html.lower().rfind("</head>")
+    if idx == -1:
+        return html
+    return html[:idx] + injection + "\n" + html[idx:]
+
+
+def inject_ga4_into_site(measurement_id: str) -> None:
+    inj = ga4_snippet(measurement_id)
+    if not inj:
+        print("  GA4: not configured (set GA4_MEASUREMENT_ID in .env)")
+        return
+    updated = 0
+    for f in SITE.rglob("*.html"):
+        html = f.read_text(encoding="utf-8", errors="ignore")
+        new_html = inject_into_head(html, inj)
+        if new_html != html:
+            f.write_text(new_html, encoding="utf-8")
+            updated += 1
+    print(f"  GA4 injected into {updated} HTML files")
 
 
 def parse_frontmatter(text):
@@ -92,6 +148,23 @@ def footer_html():
 document.querySelectorAll('.reveal').forEach(el => {
   new IntersectionObserver(([e]) => { if(e.isIntersecting){e.target.classList.add('visible');} }, {threshold:.1}).observe(el);
 });
+
+// Outbound click tracking (GA4)
+document.addEventListener('click', function(e){
+  const a = e.target && e.target.closest ? e.target.closest('a') : null;
+  if(!a) return;
+  const href = a.getAttribute('href') || '';
+  if(!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:')) return;
+  let url;
+  try { url = new URL(href, window.location.href); } catch { return; }
+  if(url.hostname === window.location.hostname) return;
+  if(typeof window.gtag !== 'function') return;
+  window.gtag('event', 'outbound_click', {
+    link_url: url.href,
+    link_text: (a.textContent || '').trim().slice(0, 120),
+    page_path: window.location.pathname
+  });
+}, {capture: true});
 </script>"""
 
 
@@ -234,6 +307,9 @@ def main():
     print("Building site (v3 - dynamic discovery)...")
     SITE.mkdir(parents=True, exist_ok=True)
 
+    dotenv = read_dotenv(ROOT / ".env")
+    ga4_id = os.environ.get("GA4_MEASUREMENT_ID") or dotenv.get("GA4_MEASUREMENT_ID", "")
+
     blog_slugs = discover_blog_posts()
     landing_map = discover_landing_pages()
     print(f"  Discovered {len(blog_slugs)} blog posts, {len(landing_map)} landing pages")
@@ -249,6 +325,9 @@ def main():
 
     print("\n[4/4] Sitemap & robots.txt")
     build_sitemap(blog_slugs, landing_map)
+
+    print("\n[post] GA4 injection")
+    inject_ga4_into_site(ga4_id)
 
     total = sum(1 for _ in SITE.rglob("*") if _.is_file())
     print(f"\nDone! {total} files in site/")
